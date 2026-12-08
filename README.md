@@ -18,9 +18,9 @@ Quando um cliente envia algo ao número conectado, o próprio WhatsApp entrega a
 ## Configuração e execução
 
 1. Configure o Supabase e aplique apenas as migrations existentes `001_init.sql`, `002_wa_akg.sql` e `003_wa_akg_schema_cache.sql` em ordem. Não é necessária migration adicional para mensagens WhatsApp.
-2. Copie `.env.example` para `apps/web/.env` e preencha `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` e `VITE_WA_CONNECTOR_URL`. As variáveis `VITE_*` são públicas; use apenas a chave anon/public do Supabase.
+2. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` e `VITE_WA_CONNECTOR_URL`. As variáveis `VITE_*` são públicas; use apenas a chave anon/public do Supabase.
 3. Configure o connector com `SUPABASE_URL`, a chave service-role apenas no servidor e `CORS_ORIGINS` com a origem do painel. Nenhuma Edge Function ou URL de webhook do Supabase é necessária para conectar o WhatsApp ou enviar mensagens.
-4. Inicie a aplicação web com `cd apps/web && npm install && npm run dev`. Inicie o `wa-connector` em um processo persistente.
+4. Inicie a aplicação web com `npm install && npm run dev`. Inicie o `wa-connector` em um processo persistente.
 
 ## Agendamentos e Google Agenda
 
